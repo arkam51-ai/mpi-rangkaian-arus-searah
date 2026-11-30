@@ -1,0 +1,113 @@
+.intro-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #050a14;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 680ms ease, transform 680ms ease;
+}
+
+.intro-cover[hidden] {
+  display: none;
+}
+
+.intro-cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.intro-cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 62%, rgba(3, 9, 22, 0.12) 72%, rgba(3, 9, 22, 0.88) 100%);
+  pointer-events: none;
+}
+
+.intro-cover-content {
+  position: absolute;
+  inset: auto 16px max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.intro-start-button {
+  min-height: 54px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(250, 204, 21, 0.24);
+}
+
+.intro-cover-hidden {
+  opacity: 0;
+  transform: scale(0.985);
+  pointer-events: none;
+}
+
+.opening-narration-panel {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 20px;
+  padding: 16px;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(11, 23, 46, 0.96), rgba(14, 27, 51, 0.96));
+  color: #f8fafc;
+  box-shadow: var(--shadow-3d);
+}
+
+.opening-narration-panel h2 {
+  margin: 0 0 4px;
+  color: #00d8e8;
+  font-size: 1.08rem;
+}
+
+.opening-narration-panel p {
+  margin: 0;
+  color: #d6e5f7;
+}
+
+.opening-audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.opening-audio-progress {
+  width: 100%;
+  height: 12px;
+  accent-color: #facc15;
+}
+
+.opening-audio-status {
+  min-height: 1.5em;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .intro-cover-content {
+    inset-inline: 12px;
+  }
+
+  .intro-start-button {
+    width: min(100%, 340px);
+  }
+
+  .opening-audio-controls .btn {
+    flex: 1 1 130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-cover {
+    transition-duration: 0.01ms;
+  }
+}

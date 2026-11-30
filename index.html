@@ -15,9 +15,30 @@
   <link rel="stylesheet" href="css/07-results-info.css" />
   <link rel="stylesheet" href="css/08-responsive-print.css" />
   <link rel="stylesheet" href="css/09-theme-overrides.css" />
+  <link rel="stylesheet" href="css/10-intro.css" />
 </head>
 <body>
+  <section class="intro-cover" id="intro-cover" role="dialog" aria-modal="true" aria-label="Sampul MPI Rangkaian Listrik Arus Searah">
+    <img class="intro-cover-image" src="assets/images/Gambar Thumbnail MPI Listrik.jpg" alt="Sampul Media Pembelajaran Interaktif Rangkaian Listrik Arus Searah">
+    <div class="intro-cover-overlay" aria-hidden="true"></div>
+    <div class="intro-cover-content">
+      <button type="button" class="btn btn-yellow intro-start-button" id="btn-intro-mulai-eksplorasi">⚡ Mulai Eksplorasi</button>
+    </div>
+  </section>
+  <audio id="audio-narasi-pembuka" preload="auto">
+    <source src="assets/audio/narasi_pembuka_listrik_dc_dengan_efek.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="audio-efek-klik" preload="auto">
+    <source src="assets/audio/efek_klik_tombol_halus.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="audio-efek-navigasi" preload="auto">
+    <source src="assets/audio/efek_klik_halus_tekan_lepas.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="audio-efek-bintang" preload="auto">
+    <source src="assets/audio/efek_bintang_terbang.mp3" type="audio/mpeg">
+  </audio>
   <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+  <div id="star-flight-layer" class="star-flight-layer" aria-hidden="true"></div>
 
   <div class="app-shell">
 
@@ -214,6 +235,20 @@
             </div>
           </div>
         </div>
+
+        <section class="opening-narration-panel" aria-labelledby="opening-narration-title">
+          <div>
+            <h2 id="opening-narration-title">🎙️ Narasi Pembuka</h2>
+            <p>Dengarkan narasi pembuka sebelum memulai perjalanan belajar Rangkaian Listrik Arus Searah.</p>
+          </div>
+          <div class="opening-audio-controls">
+            <button type="button" class="btn btn-cyan" id="btn-narasi-putar">▶ Putar</button>
+            <button type="button" class="btn btn-cyan" id="btn-narasi-jeda">⏸ Jeda</button>
+            <button type="button" class="btn btn-yellow" id="btn-narasi-ulang">↻ Putar Ulang</button>
+          </div>
+          <progress class="opening-audio-progress" id="opening-audio-progress" max="100" value="0" aria-label="Progres narasi pembuka"></progress>
+          <p class="opening-audio-status" id="opening-audio-status" aria-live="polite">Narasi siap diputar.</p>
+        </section>
 
         <div>
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
@@ -2301,6 +2336,10 @@
       }
     }
 
+    const ActiveButtonClickSounds = new Set();
+    let pendingStarSoundPlayback = null;
+    let starSoundPlaybackId = 0;
+
     function triggerConfetti() {
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         return;
@@ -2318,6 +2357,68 @@
         setTimeout(() => {
           if (piece.parentNode) piece.parentNode.removeChild(piece);
         }, 1850);
+      }
+      triggerFlyingStars();
+    }
+
+    function triggerFlyingStars() {
+      const layer = document.getElementById("star-flight-layer");
+      if (layer) {
+        const colors = ["#facc15", "#fde68a", "#00f0ff", "#ffffff", "#38bdf8"];
+        const fragment = document.createDocumentFragment();
+        const stars = [];
+
+        for (let i = 0; i < 18; i++) {
+          const star = document.createElement("span");
+          const duration = 1450 + Math.random() * 800;
+          const delay = Math.random() * 220;
+          star.className = "flying-star";
+          star.style.left = `${window.innerWidth * (0.32 + Math.random() * 0.36)}px`;
+          star.style.top = `${window.innerHeight * (0.48 + Math.random() * 0.3)}px`;
+          star.style.backgroundColor = colors[i % colors.length];
+          star.style.setProperty("--star-dx", `${((Math.random() - 0.5) * Math.min(window.innerWidth * 0.82, 600)).toFixed(1)}px`);
+          star.style.setProperty("--star-dy", `${-(100 + Math.random() * Math.min(window.innerHeight * 0.5, 360)).toFixed(1)}px`);
+          star.style.setProperty("--star-size", `${(8 + Math.random() * 9).toFixed(1)}px`);
+          star.style.setProperty("--star-rotation", `${Math.round(180 + Math.random() * 540)}deg`);
+          star.style.setProperty("--star-duration", `${duration.toFixed(0)}ms`);
+          star.style.setProperty("--star-delay", `${delay.toFixed(0)}ms`);
+          fragment.appendChild(star);
+          stars.push({ element: star, cleanupAfter: duration + delay + 120 });
+        }
+
+        layer.appendChild(fragment);
+        stars.forEach(({ element, cleanupAfter }) => {
+          window.setTimeout(() => element.remove(), cleanupAfter);
+        });
+      }
+
+      const audio = document.getElementById("audio-efek-bintang");
+      if (audio) {
+        try {
+          audio.pause();
+          audio.currentTime = 0;
+        } catch (_) {
+          // Efek visual tetap berjalan jika audio tidak dapat diatur ulang.
+        }
+
+        const requestId = ++starSoundPlaybackId;
+        const startStarSound = () => {
+          if (requestId !== starSoundPlaybackId) return;
+          pendingStarSoundPlayback = null;
+          try {
+            audio.currentTime = 0;
+            const playRequest = audio.play();
+            if (playRequest && typeof playRequest.catch === "function") playRequest.catch(() => {});
+          } catch (_) {
+            // Efek visual tetap berjalan jika audio gagal diputar.
+          }
+        };
+
+        if (ActiveButtonClickSounds.size) {
+          pendingStarSoundPlayback = startStarSound;
+        } else {
+          startStarSound();
+        }
       }
     }
 
@@ -6086,6 +6187,127 @@
     window.addEventListener("beforeprint", updatePraktikumReportDates);
 
     document.addEventListener("DOMContentLoaded", () => {
+      const introCover = document.getElementById("intro-cover");
+      const appShell = document.querySelector(".app-shell");
+      const introButton = document.getElementById("btn-intro-mulai-eksplorasi");
+      const introNarration = document.getElementById("audio-narasi-pembuka");
+      const actionClickAudio = document.getElementById("audio-efek-klik");
+      const navigationClickAudio = document.getElementById("audio-efek-navigasi");
+      const introAudioProgress = document.getElementById("opening-audio-progress");
+      const introAudioStatus = document.getElementById("opening-audio-status");
+      const clickSoundFinishHandlers = new WeakMap();
+
+      if (appShell) appShell.inert = true;
+
+      const finishButtonClickSound = (audio, finish) => {
+        if (clickSoundFinishHandlers.get(audio) !== finish) return;
+        audio.removeEventListener("ended", finish);
+        audio.removeEventListener("error", finish);
+        clickSoundFinishHandlers.delete(audio);
+        ActiveButtonClickSounds.delete(audio);
+        if (ActiveButtonClickSounds.size === 0 && pendingStarSoundPlayback) {
+          const pendingPlayback = pendingStarSoundPlayback;
+          pendingStarSoundPlayback = null;
+          pendingPlayback();
+        }
+      };
+
+      const playButtonClickEffect = (audio) => {
+        const previousFinish = clickSoundFinishHandlers.get(audio);
+        if (previousFinish) {
+          audio.removeEventListener("ended", previousFinish);
+          audio.removeEventListener("error", previousFinish);
+        }
+        ActiveButtonClickSounds.add(audio);
+        const finish = () => finishButtonClickSound(audio, finish);
+        clickSoundFinishHandlers.set(audio, finish);
+        audio.addEventListener("ended", finish, { once: true });
+        audio.addEventListener("error", finish, { once: true });
+
+        try {
+          audio.currentTime = 0;
+          const playRequest = audio.play();
+          if (playRequest && typeof playRequest.catch === "function") playRequest.catch(finish);
+        } catch (_) {
+          finish();
+          // Audio failure must not interfere with the control's original action.
+        }
+      };
+
+      const handleButtonClickSound = (evt) => {
+        const clickedControl = evt.target instanceof Element
+          ? evt.target.closest("button, [role='button'], [onclick], a[href]")
+          : null;
+        if (!clickedControl || clickedControl.disabled || clickedControl.getAttribute("aria-disabled") === "true") return;
+
+        const isNavigationControl = clickedControl.matches(
+          ".nav-tab, [data-page], [data-support], [data-labview], .sub-pill, .step-dot, a[href], [onclick*='navigateTo('], [onclick*='jumpToReviewSlide(']"
+        );
+        playButtonClickEffect(isNavigationControl ? navigationClickAudio : actionClickAudio);
+      };
+
+      document.addEventListener("click", handleButtonClickSound, true);
+      document.addEventListener("keydown", (evt) => {
+        if (!evt.repeat && (evt.key === "Enter" || evt.key === " ") && evt.target instanceof Element && evt.target.closest("g[role='button']")) {
+          playButtonClickEffect(actionClickAudio);
+        }
+      }, true);
+
+      const updateIntroAudioProgress = () => {
+        if (introNarration && Number.isFinite(introNarration.duration) && introNarration.duration > 0) {
+          introAudioProgress.value = (introNarration.currentTime / introNarration.duration) * 100;
+        }
+      };
+
+      const playIntroNarration = () => {
+        const playRequest = introNarration.play();
+        if (playRequest && typeof playRequest.catch === "function") {
+          playRequest.catch(() => {
+            introAudioStatus.textContent = "Narasi tidak dapat diputar. Periksa file audio atau coba lagi.";
+          });
+        }
+      };
+
+      introButton.addEventListener("click", () => {
+        introButton.disabled = true;
+        introNarration.currentTime = 0;
+        playIntroNarration();
+        navigateTo("beranda");
+        introCover.classList.add("intro-cover-hidden");
+
+        const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.setTimeout(() => {
+          introCover.hidden = true;
+          introCover.setAttribute("aria-hidden", "true");
+          if (appShell) appShell.inert = false;
+        }, reducedMotion ? 0 : 680);
+      });
+
+      document.getElementById("btn-narasi-putar").addEventListener("click", playIntroNarration);
+      document.getElementById("btn-narasi-jeda").addEventListener("click", () => introNarration.pause());
+      document.getElementById("btn-narasi-ulang").addEventListener("click", () => {
+        introNarration.currentTime = 0;
+        playIntroNarration();
+      });
+
+      introNarration.addEventListener("playing", () => {
+        introAudioStatus.textContent = "Narasi sedang diputar…";
+      });
+      introNarration.addEventListener("pause", () => {
+        if (!introNarration.ended && introNarration.currentTime > 0) {
+          introAudioStatus.textContent = "Narasi dijeda.";
+        }
+      });
+      introNarration.addEventListener("timeupdate", updateIntroAudioProgress);
+      introNarration.addEventListener("ended", () => {
+        introAudioProgress.value = 100;
+        introAudioStatus.textContent = "Narasi selesai.";
+        setVoltaMessage("Bagus! Sekarang kamu siap memulai perjalanan belajar tentang rangkaian listrik arus searah.", "happy");
+      });
+      introNarration.addEventListener("error", () => {
+        introAudioStatus.textContent = "File audio narasi tidak dapat dimuat.";
+      });
+
       initActivityData();
       MPIState.quiz.answers = createInitialQuizAnswers();
       loadLabTemplate("seri");
