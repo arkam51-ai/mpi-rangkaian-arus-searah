@@ -1,0 +1,138 @@
+    /* Hormati prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .confetti-layer {
+        display: none !important;
+      }
+    }
+
+    /* Responsif Tablet & HP */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .materi-grid,
+      .lab-workspace,
+      .lab-bottom-grid,
+      .praktikum-split,
+      .info-page-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .var-zones-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 10px;
+        gap: 10px;
+      }
+      .panel {
+        padding: 13px;
+      }
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .match-grid,
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+      .volta-box {
+        grid-template-columns: 58px 1fr;
+      }
+      .volta-box .volta-action {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+      .progress-wrap {
+        width: 100%;
+      }
+      .dev-identity-table td:first-child {
+        width: 118px;
+      }
+    }
+
+    /* CSS Cetak (Print-Friendly Laporan Praktikum & Evaluasi) */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .nav-sticky,
+      .volta-box,
+      .confetti-layer,
+      .btn,
+      .lab-header,
+      .lab-subtabs,
+      .exp-cards-grid,
+      .praktikum-stepper-bar,
+      .no-print {
+        display: none !important;
+      }
+      body:has(#page-lab.active [data-labview="praktikum"].active-toggle):has(#page-lab.active #prak-stage-body .report-sheet) .header-bar,
+      #page-lab.active:has([data-labview="praktikum"].active-toggle) #prak-stage-body:has(.report-sheet) > .badge.badge-cyan,
+      #page-lab.active:has([data-labview="praktikum"].active-toggle) #prak-stage-body:has(.report-sheet) > h3 {
+        display: none !important;
+      }
+      .app-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+      .panel,
+      .stat-box,
+      .review-box,
+      .reflection-card,
+      .support-card,
+      .quiz-card,
+      .praktikum-stage-card,
+      .report-sheet,
+      .inspector-box,
+      .dev-profile-card,
+      .meter-cell,
+      .svg-stage,
+      .data-table-wrap {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+        box-shadow: none !important;
+      }
+      .app-title,
+      h1, h2, h3, h4,
+      .stat-value,
+      strong {
+        color: #0f172a !important;
+        text-shadow: none !important;
+      }
+      .app-subtitle,
+      .stat-label,
+      p, li, td, th, span {
+        color: #1e293b !important;
+      }
+      .lab-table th {
+        background: #e2e8f0 !important;
+      }
+      .lab-table td {
+        background: #ffffff !important;
+      }
+      .badge {
+        border: 1px solid #475569 !important;
+        color: #0f172a !important;
+        background: #f1f5f9 !important;
+      }
+      .page-view.active {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+      body:has(.report-prak3) footer[role="contentinfo"] {
+        display: none !important;
+      }
+    }

@@ -1,0 +1,248 @@
+    /* 5) HALAMAN LAB: PAPAN RANGKAI, MISI & PRAKTIKUM TERPANDU */
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+
+    .lab-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lab-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .lab-template-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(6, 12, 24, 0.76);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .lab-workspace {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .breadboard-frame {
+      background: radial-gradient(circle at 50% 18%, #102446 0%, #050b16 94%);
+      border: 2px solid rgba(0, 240, 255, 0.44);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      position: relative;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .breadboard-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-md);
+    }
+
+    .lab-palette-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      align-items: center;
+    }
+
+    .lab-side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inspector-box {
+      background: linear-gradient(170deg, #14274a 0%, #0b162b 100%);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-3d);
+    }
+
+    .inspector-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--cyan);
+    }
+
+    .control-group {
+      margin-bottom: 10px;
+    }
+
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .control-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .resistor-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .res-chip {
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: #081122;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .res-chip:hover {
+      border-color: var(--cyan);
+    }
+
+    .res-chip.active {
+      background: rgba(250, 204, 21, 0.24);
+      border-color: var(--yellow);
+      color: var(--yellow);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.28);
+    }
+
+    .meter-readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .meter-cell {
+      background: #060d1a;
+      border: 1px solid #223f73;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .meter-cell span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .meter-cell strong {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      color: var(--cyan);
+    }
+
+    .lab-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      background: rgba(6, 12, 24, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .lab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 480px;
+    }
+
+    .lab-table th, .lab-table td {
+      border: 1px solid #223f73;
+      padding: 7px 9px;
+      text-align: center;
+    }
+
+    .lab-table th {
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .lab-table td {
+      background: rgba(9, 17, 34, 0.88);
+      font-family: var(--font-mono);
+    }
+
+    .assumptions-box {
+      background: linear-gradient(165deg, rgba(0, 240, 255, 0.1), rgba(10, 20, 40, 0.94));
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .assumptions-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: var(--yellow);
+    }
+
+    .assumptions-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .assumptions-box li {
+      margin-bottom: 4px;
+    }
+
+    .collapsible-guide {
+      background: rgba(7, 15, 31, 0.94);
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .collapsible-guide.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
